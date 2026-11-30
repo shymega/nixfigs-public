@@ -294,6 +294,9 @@
       # full disconnect/re-enumeration — seen in dmesg as frozen frames
       # followed by the camera vanishing from Meet. Keep it fully powered.
       ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0c45", ATTR{idProduct}=="6366", ATTR{power/control}="on"
+      # Second UVC camera (05a3:9310), also used as a Meet source; same
+      # autosuspend/resume fragility, just triggered less often.
+      ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="05a3", ATTR{idProduct}=="9310", ATTR{power/control}="on"
     '';
     logind = {
       settings.Login = {
