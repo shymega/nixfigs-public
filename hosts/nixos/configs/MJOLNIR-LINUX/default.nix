@@ -288,6 +288,13 @@
     input-remapper.enable = false;
     power-profiles-daemon.enable = lib.mkForce true;
     thermald.enable = true;
+    udev.extraRules = ''
+      # Sonix/Microdia UVC webcam (0c45:6366): USB autosuspend resuming it
+      # mid-call fails with EPROTO (-71), which the kernel escalates into a
+      # full disconnect/re-enumeration — seen in dmesg as frozen frames
+      # followed by the camera vanishing from Meet. Keep it fully powered.
+      ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0c45", ATTR{idProduct}=="6366", ATTR{power/control}="on"
+    '';
     logind = {
       settings.Login = {
         LidSwitchExternalPower = "ignore";
