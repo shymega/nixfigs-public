@@ -247,7 +247,7 @@
     ollama = {
       enable = true;
       package = pkgs.ollama-vulkan;
-      models = "/data/AI/LLMs/Ollama/models";
+      modelsDir = "/data/AI/LLMs/Ollama/models";
       user = "ollamad-ai";
     };
     fstrim.enable = false;
