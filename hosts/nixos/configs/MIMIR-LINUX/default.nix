@@ -11,12 +11,18 @@
 }: {
   imports = with inputs; [
     ./hardware-configuration.nix
+    ../../../../modules/nixos/coreboot-payload.nix
     nur-xddxdd.nixosModules.nix-cache-attic
     nur-xddxdd.nixosModules.qemu-user-static-binfmt
     nur-xddxdd.nixosModules.setupOverlay
   ];
 
   lantian.qemu-user-static-binfmt.enable = true;
+
+  # Currently flashed coreboot payload on the X220T's SPI chip. Switch
+  # this (and reflash with flashrom/coreboot-utils below) to change how
+  # Limine is installed -- see modules/nixos/coreboot-payload.nix.
+  nixfigs.corebootPayload.payload = "edk2";
 
   # /home lives on the 2TB 2.5" SSD, LUKS-encrypted, unlocked here rather
   # than in initrd -- the keyfile lives under /persist, which isn't mounted
@@ -89,7 +95,6 @@
     loader = {
       limine = {
         enable = true;
-        secureBoot.enable = true;
         maxGenerations = 3;
         additionalFiles = {
           "efi/shell/shell.efi" = "${pkgs.edk2-uefi-shell}/shell.efi";
