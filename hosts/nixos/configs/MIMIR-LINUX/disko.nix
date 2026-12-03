@@ -8,9 +8,6 @@
 # or, from the flake root:
 #   nix run .#MIMIR-LINUX-disko -- disko
 #
-# Replace the `REPLACE_ME_*` by-id paths below with the real
-# `/dev/disk/by-id/...` identifiers (`ls -l /dev/disk/by-id/`) before running.
-#
 # mSATA only -- the 2TB 2.5" SATA SSD that used to hold /home here is
 # earmarked for another machine, so this never provisions it. /home needs
 # a new home before this is applied for real (see disks.nix).
@@ -27,7 +24,7 @@
       # HEIMDALL-LINUX's `ztank`.
       msata = {
         type = "disk";
-        device = "/dev/disk/by-id/REPLACE_ME_MSATA";
+        device = "/dev/disk/by-id/ata-KINGSTON_SUV500MS480G_50026B77831DB095";
         content = {
           type = "gpt";
           partitions = {
