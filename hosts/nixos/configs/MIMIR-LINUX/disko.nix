@@ -16,9 +16,10 @@
 # a new home before this is applied for real (see disks.nix).
 #
 # This host (a Lenovo ThinkPad X220T) runs a coreboot+EDK II (TianoCore)
-# UEFI build, giving it real UEFI firmware -- unlike the original Libreboot
+# payload, giving it a UEFI environment -- unlike the original Libreboot
 # revision of this config, it now boots the same way every other host in
-# this repo does: Limine in EFI mode against a standard ESP.
+# this repo does: Limine in EFI mode against a standard ESP (see
+# modules/nixos/coreboot-payload.nix).
 {
   disko.devices = {
     disk = {
