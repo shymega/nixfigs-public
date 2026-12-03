@@ -49,6 +49,26 @@
       in
         import inputs.nixfigs-helpers.helpers.devShells {inherit pkgs self system;}
     );
+    # `nix run .#<host>-disko -- <mode>` for every host with a disko.nix,
+    # e.g. `nix run .#MIMIR-LINUX-disko -- disko`.
+    apps = forEachSystem (
+      system: let
+        pkgs = genPkgs system;
+        hostsDir = ./hosts/nixos/configs;
+        hostNames = builtins.attrNames (builtins.readDir hostsDir);
+        diskoHosts = builtins.filter (host: builtins.pathExists (hostsDir + "/${host}/disko.nix")) hostNames;
+      in
+        builtins.listToAttrs (map (host: {
+            name = "${host}-disko";
+            value = {
+              type = "app";
+              program = toString (pkgs.writeShellScript "${host}-disko" ''
+                exec ${inputs.disko.packages.${system}.disko}/bin/disko --mode "$1" ${hostsDir + "/${host}/disko.nix"}
+              '');
+            };
+          })
+          diskoHosts)
+    );
     nixosModules = import ./modules/nixos;
     hosts = import ./hosts {inherit inputs self;};
     nixosConfigurations = import ./hosts/nixos {inherit inputs self;};
@@ -196,6 +216,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
 
       inputs.flake-compat.follows = "flake-compat";
+    };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-compat = {
       url = "github:edolstra/flake-compat";
