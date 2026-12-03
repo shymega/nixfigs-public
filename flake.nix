@@ -202,11 +202,12 @@
       flake = false;
     };
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      url = "github:danth/stylix?ref=release-26.05";
+      # No release-26.11 branch exists yet; track master until one is cut.
+      url = "github:danth/stylix?ref=master";
       inputs = {
         nixpkgs.follows = "nixpkgs";
       };

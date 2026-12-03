@@ -86,8 +86,8 @@
         "armv6l-linux"
         "armv7l-linux"
         "riscv64-linux"
-        "wasm32-wasi"
-        "wasm64-wasi"
+        "wasm32-wasip1"
+        "wasm64-wasip1"
       ];
     };
     supportedFilesystems = [
@@ -103,12 +103,10 @@
         devices = {
           OS_CRYPTO = {
             device = "/dev/disk/by-label/OS_CRYPTO";
-            preLVM = true;
             allowDiscards = true;
           };
           DATA = {
             device = "/dev/disk/by-label/DATA";
-            preLVM = true;
             allowDiscards = true;
           };
         };

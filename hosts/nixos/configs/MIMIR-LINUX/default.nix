@@ -39,8 +39,8 @@
         "armv6l-linux"
         "armv7l-linux"
         "riscv64-linux"
-        "wasm32-wasi"
-        "wasm64-wasi"
+        "wasm32-wasip1"
+        "wasm64-wasip1"
       ];
     };
     supportedFilesystems = [
@@ -55,7 +55,6 @@
       luks.devices = {
         OS_CRYPTO = {
           device = "/dev/disk/by-label/OS_CRYPTO";
-          preLVM = true;
           allowDiscards = true;
         };
       };
