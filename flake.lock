@@ -3542,11 +3542,11 @@
         "nur": "nur"
       },
       "locked": {
-        "lastModified": 1796321491,
-        "narHash": "sha256-GwoloJc/dVWECdgAuSJ+hx7cS0SldnNWqeLZ7UwUAXg=",
+        "lastModified": 1796324574,
+        "narHash": "sha256-6ikWd48KnvjSrkte526Eic9VZqTAD87kPlbpzqcaHaY=",
         "owner": "shymega",
         "repo": "nixfigs-common",
-        "rev": "45fa1c4d9acd28fc3db20d40f58c82affc7d5aaa",
+        "rev": "8af8b4301a4d93ff3f618e0c9028fbe6fc71ed75",
         "type": "github"
       },
       "original": {
@@ -3793,11 +3793,11 @@
         "waybar": "waybar"
       },
       "locked": {
-        "lastModified": 1796321471,
-        "narHash": "sha256-jVrRDZBwDHo9A4NplUdkDmXMxl4bHxx4xUT+vmrIOBA=",
+        "lastModified": 1796324163,
+        "narHash": "sha256-zsTq4fPy+rnFh6bBnSlGhvTS8mhROnMyWzjVfrmyr2A=",
         "owner": "shymega",
         "repo": "nixfigs-pkgs",
-        "rev": "e3402bcafc35abee3b72aa22e6405538b0378644",
+        "rev": "57499e2f04ec3bce38bd4fc0635f31cd72944bec",
         "type": "github"
       },
       "original": {
@@ -4891,11 +4891,11 @@
         "nixpkgs-master": "nixpkgs-master_2"
       },
       "locked": {
-        "lastModified": 1796321402,
-        "narHash": "sha256-QawcvxjWYT9Bkd6wfcWnep/wrQGjNw2czu38bP6VUr8=",
+        "lastModified": 1796324567,
+        "narHash": "sha256-v09d7R1eZjKz1ejx2wxURQNM0RJg6c2usRILaXdgvDo=",
         "owner": "shymega",
         "repo": "shypkgs-public",
-        "rev": "7d158d6b45a564cb22c190b4638566794887f290",
+        "rev": "3ecbc9a9b55775dfd606818c8671e1aadbf4e49a",
         "type": "github"
       },
       "original": {
@@ -5452,17 +5452,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1790276835,
-        "narHash": "sha256-Y/bf7OmtwrEhdRDTkh4OVAEZX5ixL+io0W/UPJuto+g=",
+        "lastModified": 1796242279,
+        "narHash": "sha256-74Vymuo8ExiPUyGjDYEzJxaI6xvqaOARwC6kYTmnWak=",
         "owner": "Alexays",
         "repo": "Waybar",
-        "rev": "16843896794a9c595139318420f81f40e84f8c78",
+        "rev": "d1144f04c8663eb00443276a2de284f2bb3877d3",
         "type": "github"
       },
       "original": {
         "owner": "Alexays",
         "repo": "Waybar",
-        "rev": "16843896794a9c595139318420f81f40e84f8c78",
+        "rev": "d1144f04c8663eb00443276a2de284f2bb3877d3",
         "type": "github"
       }
     },
