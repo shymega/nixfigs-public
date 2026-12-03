@@ -5,9 +5,15 @@
 # Declarative reference for MIMIR-LINUX's disk layout. Not wired into
 # `imports`; run manually before install with:
 #   nix run github:nix-community/disko -- --mode disko ./disko.nix
+# or, from the flake root:
+#   nix run .#MIMIR-LINUX-disko -- disko
 #
 # Replace the `REPLACE_ME_*` by-id paths below with the real
 # `/dev/disk/by-id/...` identifiers (`ls -l /dev/disk/by-id/`) before running.
+#
+# mSATA only -- the 2TB 2.5" SATA SSD that used to hold /home here is
+# earmarked for another machine, so this never provisions it. /home needs
+# a new home before this is applied for real (see disks.nix).
 #
 # This host (a Lenovo ThinkPad X220T) runs a coreboot+EDK II (TianoCore)
 # UEFI build, giving it real UEFI firmware -- unlike the original Libreboot
@@ -51,39 +57,6 @@
                 content = {
                   type = "zfs";
                   pool = "ztank";
-                };
-              };
-            };
-          };
-        };
-      };
-
-      # 2TB 2.5" SATA SSD -- plain LUKS + xfs for /home, unlocked post-boot
-      # via /etc/crypttab (not initrd), matching the decommissioned
-      # NEO-LINUX's `homecrypt` pattern: the keyfile lives under /persist,
-      # which isn't mounted yet during initrd.
-      home_ssd = {
-        type = "disk";
-        device = "/dev/disk/by-id/REPLACE_ME_SATA_SSD_2TB";
-        content = {
-          type = "gpt";
-          partitions = {
-            luks = {
-              size = "100%";
-              type = "8309";
-              label = "HOMECRYPT";
-              content = {
-                type = "luks";
-                name = "homecrypt";
-                # Unlocked later via /etc/crypttab (see default.nix), not
-                # boot.initrd.luks.devices -- the keyfile isn't available
-                # until /persist is mounted.
-                initrdUnlock = false;
-                settings.allowDiscards = true;
-                content = {
-                  type = "filesystem";
-                  format = "xfs";
-                  mountpoint = "/home";
                 };
               };
             };
