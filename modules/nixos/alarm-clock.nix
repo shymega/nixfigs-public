@@ -175,6 +175,13 @@ in
         systemd.timers.alarm-clock = {
           description = "Alarm clock";
           wantedBy = ["timers.target"];
+          # restartIfChanged only ever lands in a unit's [Service] section, so
+          # it has no effect on .timer units -- switch-to-configuration still
+          # unconditionally restarts a changed timer (which happens on nearly
+          # every switch, since the generated unit embeds store paths). That
+          # restart doesn't run alarm-clock.service itself, but X-OnlyManualStart
+          # skips it from switch entirely so the live timer is never disturbed.
+          unitConfig.X-OnlyManualStart = true;
           timerConfig = {
             OnCalendar = cfg.onCalendar;
             WakeSystem = true;
@@ -209,6 +216,11 @@ in
         systemd.timers.bedtime = {
           description = "Suspend the system at bedtime";
           wantedBy = ["timers.target"];
+          # See alarm-clock.timer: restartIfChanged can't reach .timer units,
+          # so this is what actually stops switch from restarting a live,
+          # armed bedtime.timer (and thereby re-running bedtime.service) on
+          # every nixos-rebuild switch.
+          unitConfig.X-OnlyManualStart = true;
           timerConfig = {
             OnCalendar = cfg.bedtime.onCalendar;
             Unit = "bedtime.service";
