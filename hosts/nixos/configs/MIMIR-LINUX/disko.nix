@@ -76,6 +76,8 @@
           normalization = "formD";
           relatime = "on";
           xattr = "sa";
+          mountpoint = "legacy";
+          "com.sun:auto-snapshot" = "true";
         };
         datasets = {
           "crypt" = {
@@ -97,17 +99,29 @@
           "crypt/nixos/linux/local/root" = {
             type = "zfs_fs";
             mountpoint = "/";
-            options.canmount = "on";
+            options = {
+              canmount = "on";
+              mountpoint = "legacy";
+              "com.sun:auto-snapshot" = "false";
+            };
           };
           "crypt/nixos/linux/local/nix-store" = {
             type = "zfs_fs";
             mountpoint = "/nix";
-            options.canmount = "on";
+            options = {
+              canmount = "on";
+              mountpoint = "legacy";
+              "com.sun:auto-snapshot" = "false";
+            };
           };
           "crypt/nixos/linux/local/guix-store" = {
             type = "zfs_fs";
             mountpoint = "/gnu";
-            options.canmount = "on";
+            options = {
+              canmount = "on";
+              mountpoint = "legacy";
+              "com.sun:auto-snapshot" = "false";
+            };
           };
           "crypt/nixos/linux/safe" = {
             type = "zfs_fs";
@@ -116,12 +130,19 @@
           "crypt/nixos/linux/safe/persist" = {
             type = "zfs_fs";
             mountpoint = "/persist";
-            options.canmount = "on";
+            options = {
+              canmount = "on";
+              mountpoint = "legacy";
+            };
           };
           "crypt/nixos/linux/safe/var-store" = {
             type = "zfs_fs";
             mountpoint = "/var";
-            options.canmount = "on";
+            options = {
+              canmount = "on";
+              mountpoint = "legacy";
+              "com.sun:auto-snapshot" = "false";
+            };
           };
           "crypt/shared" = {
             type = "zfs_fs";
@@ -130,7 +151,10 @@
           "crypt/shared/nixos-config" = {
             type = "zfs_fs";
             mountpoint = "/etc/nixos";
-            options.canmount = "on";
+            options = {
+              canmount = "on";
+              mountpoint = "legacy";
+            };
           };
         };
       };
