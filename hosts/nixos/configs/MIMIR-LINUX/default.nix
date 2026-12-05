@@ -177,6 +177,9 @@
     };
     power-profiles-daemon.enable = true;
     thermald.enable = true;
+    # Pulled in by nixos-hardware's X220 profile to protect spinning disks;
+    # this host is SSD-only.
+    hdapsd.enable = false;
   };
 
   system.stateVersion = "26.11";
