@@ -131,10 +131,7 @@
     };
   };
 
-  powerManagement = {
-    enable = true;
-    cpuFreqGovernor = "powersave";
-  };
+  powerManagement.enable = true;
 
   # Tooling for reflashing/updating Libreboot on the X220T's SPI flash chip.
   environment.systemPackages = with pkgs; [
