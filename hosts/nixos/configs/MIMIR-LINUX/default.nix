@@ -89,6 +89,9 @@
 
     kernelParams = [
       "nohibernate"
+      # kvm_intel's TDX host-module probe hangs at boot on this
+      # hardware/kernel build; this CPU can't support TDX anyway.
+      "kvm_intel.tdx=0"
     ];
     kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
     kernel.sysctl = {
