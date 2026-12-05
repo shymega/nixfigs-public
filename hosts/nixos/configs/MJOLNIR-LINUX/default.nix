@@ -264,16 +264,25 @@
       user = "ollamad-ai";
       environmentVariables = {
         OLLAMA_CONTEXT_LENGTH = "32768";
+        OLLAMA_FLASH_ATTENTION = "1";
+        OLLAMA_KV_CACHE_TYPE = "q8_0";
       };
       loadModels = [
         "codestral:22b"
         "deepseek-r1:14b"
+        "deepseek-r1:32b"
         "devstral:24b"
+        "gemma4:e4b"
+        "gpt-oss:20b"
         "llama3.2:3b"
         "magistral:24b"
+        "orca-mini:3b"
         "phi4-mini:3.8b"
         "qwen2.5-coder:14b"
+        "qwen2.5-coder:32b"
+        "qwen2.5-coder:7b"
         "qwen3-coder:30b"
+        "rafw007/gemma4-e4b-claude-coder:latest"
         "tev1:0.8b"
         "tev1:4b"
       ];
