@@ -58,10 +58,6 @@
         "ntfs"
         "zfs"
       ];
-      # Temporary: root has no password, so initrd emergency mode (ZFS
-      # import / LUKS unlock failures) is otherwise an unreachable
-      # sulogin prompt. Remove once the boot issue is diagnosed.
-      systemd.emergencyAccess = true;
       luks.devices = {
         OS_CRYPTO = {
           device = "/dev/disk/by-label/OS_CRYPTO";
