@@ -40,11 +40,9 @@
   zramSwap.algorithm = "zstd";
   boot = {
     binfmt = {
+      # Linux targets are covered by lantian.qemu-user-static-binfmt;
+      # only the wasm runners need registering here.
       emulatedSystems = [
-        "aarch64-linux"
-        "armv6l-linux"
-        "armv7l-linux"
-        "riscv64-linux"
         "wasm32-wasip1"
         "wasm64-wasip1"
       ];
