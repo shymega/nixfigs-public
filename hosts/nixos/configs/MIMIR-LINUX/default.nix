@@ -115,6 +115,13 @@
       "kernel.nmi_watchdog" = 0;
     };
 
+    plymouth = {
+      enable = true;
+      theme = "Win2K";
+      themePackages = with inputs;
+      with pkgs; [win2k-plymouth.packages.${pkgs.stdenv.hostPlatform.system}.default];
+    };
+
     loader = {
       limine = {
         enable = true;
