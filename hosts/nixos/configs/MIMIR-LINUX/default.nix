@@ -91,6 +91,10 @@
       "nohibernate"
       "zfs.zfs_arc_max=${toString zfs_arc_max}"
       "zfs.zfs_arc_min=${toString zfs_arc_min}"
+      # The Synaptics touchpad drops PS/2 packets ("lost sync"); by default
+      # psmouse resets it after 5 bad packets, which freezes the touchpad
+      # and TrackPoint passthrough and makes the cursor jump on reconnect.
+      "psmouse.resetafter=0"
       # kvm_intel's TDX host-module probe hangs at boot on this
       # hardware/kernel build; this CPU can't support TDX anyway.
       "kvm_intel.tdx=0"
