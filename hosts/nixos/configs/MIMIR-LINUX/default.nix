@@ -99,6 +99,8 @@
     kernel.sysctl = {
       "fs.inotify.max_user_watches" = "819200";
       "kernel.printk" = "3 3 3 3";
+      # Swap is zram-only; favour it over dropping page cache.
+      "vm.swappiness" = 180;
     };
 
     loader = {
