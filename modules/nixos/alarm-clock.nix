@@ -142,6 +142,17 @@ in
           # re-waking the system) any time its unit definition changes.
           restartIfChanged = false;
 
+          # restartIfChanged only guards an *active* unit being restarted; a
+          # oneshot is inactive between runs, so it never takes that path --
+          # switch-to-configuration still starts it directly via a separate
+          # "not currently active" path that ignores X-OnlyManualStart too.
+          # RefuseManualStart is a real systemd directive enforced at the
+          # D-Bus StartUnit boundary, so it blocks that start regardless of
+          # which switch-to-configuration code path tries it, while the
+          # timer's own trigger (an internal job, not a D-Bus call) still
+          # works normally.
+          unitConfig.RefuseManualStart = true;
+
           # Deliberately Wants= without a matching After=: the inhibitor is a
           # oneshot that sleeps for inhibitHours, so ordering after it would
           # hold the alarm back for that long. Unordered means concurrent.
@@ -202,6 +213,13 @@ in
           # this, nixos-rebuild switch re-runs it (suspending the machine
           # mid-switch) any time its unit definition changes.
           restartIfChanged = false;
+
+          # See alarm-clock.service: restartIfChanged can't help a unit
+          # that's always inactive between runs. RefuseManualStart is what
+          # actually stops switch-to-configuration from starting this
+          # directly, since it's enforced by systemd itself rather than
+          # being a switch-to-configuration-only convention.
+          unitConfig.RefuseManualStart = true;
           serviceConfig = {
             Type = "oneshot";
             # No --ignore-inhibitors: a held sleep lock (a long build, a manual
