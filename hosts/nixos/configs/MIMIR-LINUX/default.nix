@@ -60,7 +60,7 @@
       ];
       luks.devices = {
         OS_CRYPTO = {
-          device = "/dev/disk/by-label/OS_CRYPTO";
+          device = "/dev/disk/by-partlabel/OS_CRYPTO";
           allowDiscards = true;
         };
       };
