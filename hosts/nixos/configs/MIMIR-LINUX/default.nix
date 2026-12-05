@@ -110,6 +110,9 @@
       "kernel.printk" = "3 3 3 3";
       # Swap is zram-only; favour it over dropping page cache.
       "vm.swappiness" = 180;
+      # The NMI watchdog keeps a perf counter ticking on every CPU; drop it
+      # to let the cores idle deeper.
+      "kernel.nmi_watchdog" = 0;
     };
 
     loader = {
@@ -185,6 +188,19 @@
       autodetect = true;
     };
     power-profiles-daemon.enable = true;
+    udev.extraRules = let
+      setProfile = profile: "${lib.getExe' pkgs.systemd "busctl"} set-property org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles org.freedesktop.UPower.PowerProfiles ActiveProfile s ${profile}";
+    in ''
+      # PPD doesn't follow the charger itself: drop to power-saver when
+      # unplugged and back to balanced on AC. Plug events only, so boot
+      # keeps whatever profile PPD restored.
+      ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="AC", ATTR{online}=="0", RUN+="${setProfile "power-saver"}"
+      ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="AC", ATTR{online}=="1", RUN+="${setProfile "balanced"}"
+
+      # Let idle PCI devices (Wi-Fi, Ethernet, HDA, card reader, USB
+      # controllers) runtime-suspend; the kernel leaves them powered on.
+      ACTION=="add", SUBSYSTEM=="pci", ATTR{power/control}="auto"
+    '';
     thermald.enable = true;
     # Pulled in by nixos-hardware's X220 profile to protect spinning disks;
     # this host is SSD-only.
