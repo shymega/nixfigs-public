@@ -2,28 +2,30 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-# Placeholder until regenerated with `nixos-generate-config` against the
-# real X220T install -- kernel modules below are a best guess for this
-# chassis (Sandy Bridge, AHCI, no Thunderbolt/NVMe) and should be verified.
+# Generated with `nixos-generate-config --show-hardware-config` on the X220T.
+# Filesystems and swap live in ./disks.nix.
 {
   config,
   lib,
+  modulesPath,
   ...
 }: {
-  imports = [./disks.nix];
+  imports = [
+    (modulesPath + "/installer/scan/not-detected.nix")
+    ./disks.nix
+  ];
 
   boot.initrd.availableKernelModules = [
-    "ahci"
-    "xhci_pci"
     "ehci_pci"
-    "usbhid"
-    "usb_storage"
+    "ahci"
     "sd_mod"
-    "rtsx_pci_sdmmc"
+    "sdhci_pci"
   ];
   boot.initrd.kernelModules = [];
   boot.kernelModules = ["kvm-intel"];
   boot.extraModulePackages = [];
+
+  swapDevices = [];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
