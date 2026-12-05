@@ -83,8 +83,16 @@
       package = config.boot.kernelPackages.zfs_cachyos or pkgs.zfs;
     };
 
-    kernelParams = [
+    kernelParams = let
+      # 16 GiB RAM; the HD 3000 has 32 MiB stolen memory (gfx_uma_size), so it's
+      # negligible here. Cap ARC at 4 GiB to leave room for the desktop and
+      # binfmt builds, with a floor so it doesn't collapse under pressure.
+      zfs_arc_max = 4 * 1024 * 1024 * 1024;
+      zfs_arc_min = 1 * 1024 * 1024 * 1024;
+    in [
       "nohibernate"
+      "zfs.zfs_arc_max=${toString zfs_arc_max}"
+      "zfs.zfs_arc_min=${toString zfs_arc_min}"
       # kvm_intel's TDX host-module probe hangs at boot on this
       # hardware/kernel build; this CPU can't support TDX anyway.
       "kvm_intel.tdx=0"
