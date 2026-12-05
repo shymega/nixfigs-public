@@ -95,6 +95,11 @@
       # psmouse resets it after 5 bad packets, which freezes the touchpad
       # and TrackPoint passthrough and makes the cursor jump on reconnect.
       "psmouse.resetafter=0"
+      # Drive the touchpad as a plain IntelliMouse: no Synaptics absolute
+      # mode, so no lost sync, at the cost of two-finger scroll and tap
+      # gestures. The TrackPoint's movement arrives mixed into the same
+      # device ("ImPS/2 Generic Wheel Mouse").
+      "psmouse.proto=imps"
       # kvm_intel's TDX host-module probe hangs at boot on this
       # hardware/kernel build; this CPU can't support TDX anyway.
       "kvm_intel.tdx=0"
