@@ -109,7 +109,7 @@
       "fs.inotify.max_user_watches" = "819200";
       "kernel.printk" = "3 3 3 3";
       # Swap is zram-only; favour it over dropping page cache.
-      "vm.swappiness" = 180;
+      "vm.swappiness" = lib.mkForce 180;
       # The NMI watchdog keeps a perf counter ticking on every CPU; drop it
       # to let the cores idle deeper.
       "kernel.nmi_watchdog" = 0;
