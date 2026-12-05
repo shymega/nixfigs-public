@@ -179,6 +179,7 @@
       autodetect = true;
     };
     power-profiles-daemon.enable = true;
+    thermald.enable = true;
   };
 
   system.stateVersion = "26.11";
