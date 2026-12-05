@@ -230,8 +230,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      # No release-26.11 branch exists yet; track master until one is cut.
-      url = "github:danth/stylix?ref=master";
+      url = "github:danth/stylix?ref=release-26.11";
       inputs = {
         nixpkgs.follows = "nixpkgs";
       };
