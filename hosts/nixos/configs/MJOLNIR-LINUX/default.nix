@@ -248,7 +248,6 @@
       autoSnapshot.enable = true;
     };
     xserver = {
-      enable = true;
       videoDrivers = [
         "modesetting"
         "nvidia"

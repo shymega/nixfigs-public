@@ -208,7 +208,6 @@
       autoSnapshot.enable = true;
     };
     xserver = {
-      enable = true;
       videoDrivers = ["modesetting"];
     };
     fstrim.enable = false;
