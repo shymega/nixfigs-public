@@ -330,7 +330,6 @@
       autoSnapshot.enable = true;
     };
     xserver = {
-      enable = true;
       videoDrivers = ["amdgpu" "displaylink"];
     };
     fstrim.enable = false;

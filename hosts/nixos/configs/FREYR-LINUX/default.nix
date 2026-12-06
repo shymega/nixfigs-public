@@ -277,7 +277,6 @@ in {
       autoSnapshot.enable = true;
     };
     xserver = {
-      enable = true;
       # DisplayLink stays for docking, but amdgpu must lead: the DisplayLink
       # module only needs modesetting for evdi outputs, which it pins itself
       # via its own OutputClass rule.
