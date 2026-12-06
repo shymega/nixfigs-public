@@ -212,6 +212,15 @@
     # Pulled in by nixos-hardware's X220 profile to protect spinning disks;
     # this host is SSD-only.
     hdapsd.enable = false;
+    logind = {
+      settings.Login = {
+        HandleLidSwitchDocked = "ignore";
+        HandleLidSwitchExternalPower = "ignore";
+        LidSwitchDocked = "ignore";
+        LidSwitchExternalPower = "ignore";
+        LidSwitchIgnoreInhibited = "no";
+      };
+    };
   };
 
   system.stateVersion = "26.11";
