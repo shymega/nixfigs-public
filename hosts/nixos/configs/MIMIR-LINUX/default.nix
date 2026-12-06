@@ -141,6 +141,17 @@
           "efi/shell/shell.efi" = "${pkgs.edk2-uefi-shell}/shell.efi";
           "efi/memtest86/memtest86.efi" = "${pkgs.memtest86-efi}/BOOTX64.efi";
         };
+        extraEntries = ''
+          /+Utilities
+                 //UEFI Shell
+                 protocol: efi
+                 comment: Access the UEFI shell for troubleshooting and development
+                 image_path: boot():/limine/efi/shell/shell.efi
+                 //Memtest86
+                 protocol: efi
+                 comment: Diagnose system memory issues and stress-test RAM modules
+                 image_path: boot():/limine/efi/memtest86/memtest86.efi
+        '';
       };
       efi = {
         canTouchEfiVariables = true;
