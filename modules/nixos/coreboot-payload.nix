@@ -26,16 +26,23 @@ in
             Limine in EFI mode.
           - libreboot-legacy: classic Libreboot build using
             GRUB-as-payload. Legacy BIOS boot only, no UEFI services.
-
-          None of these payloads support Secure Boot, so it is disabled
-          unconditionally regardless of which one is selected.
         '';
       };
+
+      secureBoot = mkEnableOption ''
+        Limine Secure Boot. Only the edk2 payload supports it, and only
+        when built with Secure Boot support and with keys enrolled
+        (e.g. via sbctl)
+      '';
     };
 
     config = mkMerge [
       {
-        boot.loader.limine.secureBoot.enable = false;
+        assertions = singleton {
+          assertion = cfg.secureBoot -> cfg.payload == "edk2";
+          message = "nixfigs.corebootPayload.secureBoot requires the edk2 payload.";
+        };
+        boot.loader.limine.secureBoot.enable = cfg.secureBoot;
       }
 
       (mkIf (cfg.payload == "edk2" || cfg.payload == "u-boot") {
