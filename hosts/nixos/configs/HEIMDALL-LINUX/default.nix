@@ -72,9 +72,11 @@
   zramSwap.enable = true;
   zramSwap.algorithm = "zstd";
   boot = {
-    # MacroSilicon MS9133 USB 3.0 display adapters; autoloaded by USB ID.
+    # USB display adapters, autoloaded by USB ID: MacroSilicon MS9133
+    # and MCT Trigger 6 (e.g. 0711:5601 "T6 USB Station" dual HDMI).
     extraModulePackages = [
       (pkgs.ms9133.override {inherit (config.boot.kernelPackages) kernel kernelModuleMakeFlags;})
+      (pkgs.mct-t6.override {inherit (config.boot.kernelPackages) kernel kernelModuleMakeFlags;})
     ];
     crashDump = {
       enable = true;
