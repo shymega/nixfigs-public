@@ -212,7 +212,7 @@
       autoSnapshot.enable = true;
     };
     xserver = {
-      videoDrivers = ["modesetting"];
+      videoDrivers = ["modesetting" "displaylink"];
     };
     fstrim.enable = false;
     smartd = {
