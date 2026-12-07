@@ -50,6 +50,10 @@
   zramSwap.enable = true;
   zramSwap.algorithm = "zstd";
   boot = {
+    # MacroSilicon MS9133 USB 3.0 display adapters; autoloaded by USB ID.
+    extraModulePackages = [
+      (pkgs.ms9133.override {inherit (config.boot.kernelPackages) kernel kernelModuleMakeFlags;})
+    ];
     binfmt = {
       emulatedSystems = [
         "aarch64-linux"

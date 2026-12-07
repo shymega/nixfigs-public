@@ -72,6 +72,10 @@
   zramSwap.enable = true;
   zramSwap.algorithm = "zstd";
   boot = {
+    # MacroSilicon MS9133 USB 3.0 display adapters; autoloaded by USB ID.
+    extraModulePackages = [
+      (pkgs.ms9133.override {inherit (config.boot.kernelPackages) kernel kernelModuleMakeFlags;})
+    ];
     crashDump = {
       enable = true;
       # Default 128M is too tight: current kernel (bzImage) is ~16M and the
