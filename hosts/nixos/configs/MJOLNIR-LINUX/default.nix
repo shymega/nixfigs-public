@@ -11,6 +11,7 @@
   imports = with inputs; [
     ./hardware-configuration.nix
     ../../../../modules/nixos/alarm-clock.nix
+    ../../../../modules/nixos/ollama-fallback.nix
     ../../../../modules/nixos/restic-backup.nix
     ../../../../modules/nixos/window-managers.nix
     nur-xddxdd.nixosModules.nix-cache-attic
@@ -268,24 +269,22 @@
         OLLAMA_KV_CACHE_TYPE = "q8_0";
       };
       loadModels = [
-        "codestral:22b"
-        "deepseek-r1:14b"
-        "deepseek-r1:32b"
-        "devstral:24b"
         "gemma4:e4b"
         "gpt-oss:20b"
-        "llama3.2:3b"
-        "magistral:24b"
-        "orca-mini:3b"
-        "phi4-mini:3.8b"
-        "qwen2.5-coder:14b"
-        "qwen2.5-coder:32b"
+        "nomic-embed-text"
         "qwen2.5-coder:7b"
         "qwen3-coder:30b"
+        "qwen3:30b"
         "rafw007/gemma4-e4b-claude-coder:latest"
         "tev1:0.8b"
         "tev1:4b"
       ];
+    };
+    ollama-fallback = {
+      enable = true;
+      remotes = ["rvmhyp-02.laperm-anoles.ts.net:11434"];
+      # Re-enable once rvmhyp-02 is up.
+      # httpsProxy = "http://rvmhyp-02.laperm-anoles.ts.net:8888";
     };
     fstrim.enable = false;
     smartd = {
