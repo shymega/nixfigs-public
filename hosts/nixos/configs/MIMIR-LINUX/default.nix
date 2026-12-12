@@ -46,6 +46,10 @@
     hostName = "MIMIR-LINUX";
     hostId = "9c59cc48";
     usePredictableInterfaceNames = false;
+    # The rtw88_8821cu USB dongle drops auth/handshake frames from weaker
+    # APs while in power save ("failed to get tx report from firmware",
+    # association timeouts), so keep it awake.
+    networkmanager.wifi.powersave = lib.mkForce false;
   };
   zramSwap.enable = true;
   zramSwap.algorithm = "zstd";
@@ -67,6 +71,10 @@
     # Keep the internal mini-PCIe Atheros AR9285 Wi-Fi card switched off.
     # ath9k only drives PCI(e) Atheros cards; USB dongles use ath9k_htc.
     blacklistedKernelModules = ["ath9k"];
+    # Deep LPS on the rtw88 USB dongle loses firmware TX reports.
+    extraModprobeConfig = ''
+      options rtw88_core disable_lps_deep=y
+    '';
     supportedFilesystems = [
       "ntfs"
       "zfs"
