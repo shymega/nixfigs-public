@@ -268,6 +268,7 @@
         OLLAMA_FLASH_ATTENTION = "1";
         OLLAMA_KV_CACHE_TYPE = "q8_0";
       };
+      syncModels = true;
       loadModels = [
         "gemma4:e4b"
         "gpt-oss:20b"

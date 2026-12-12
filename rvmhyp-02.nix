@@ -47,6 +47,7 @@
       # Leave the rest of the 48GB carve-out to Frigate and transcoding.
       OLLAMA_MAX_LOADED_MODELS = "1";
     };
+    syncModels = true;
     loadModels = [
       "deepseek-r1:32b"
       "devstral:24b"
