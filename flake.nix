@@ -277,7 +277,7 @@
     };
     ucodenix.url = "github:e-tho/ucodenix";
     himmelblau = {
-      url = "github:himmelblau-idm/himmelblau?ref=4.0.9";
+      url = "github:himmelblau-idm/himmelblau?ref=4.0.11";
 
       inputs.nixpkgs.follows = "nixpkgs";
     };
