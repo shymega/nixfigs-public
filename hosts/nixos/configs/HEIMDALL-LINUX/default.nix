@@ -12,6 +12,7 @@
     ./hardware-configuration.nix
     ../../../../modules/nixos/alarm-clock.nix
     ../../../../modules/nixos/brightness-reset.nix
+    ../../../../modules/nixos/ollama-fallback.nix
     ../../../../modules/nixos/restic-backup.nix
     ../../../../modules/nixos/window-managers.nix
     nix-amd-ai.nixosModules.default
@@ -312,6 +313,34 @@
   };
 
   services = {
+    ollama = {
+      enable = true;
+      package = pkgs.unstable.ollama-vulkan;
+      # 11434 belongs to the ollama-fallback nginx wrapper.
+      port = 11433;
+      user = "ollamad-ai";
+      environmentVariables = {
+        # 16k keeps gpt-oss:20b inside the 16GB UMA carve-out.
+        OLLAMA_CONTEXT_LENGTH = "16384";
+        OLLAMA_FLASH_ATTENTION = "1";
+        OLLAMA_KV_CACHE_TYPE = "q8_0";
+      };
+      loadModels = [
+        "gemma4:e4b"
+        "gpt-oss:20b"
+        "nomic-embed-text"
+        "qwen2.5-coder:7b"
+      ];
+    };
+    ollama-fallback = {
+      enable = true;
+      remotes = [
+        "mjolnir-linux.laperm-anoles.ts.net:11434"
+        "rvmhyp-02.laperm-anoles.ts.net:11434"
+      ];
+      # Re-enable once rvmhyp-02 is up.
+      # httpsProxy = "http://rvmhyp-02.laperm-anoles.ts.net:8888";
+    };
     fwupd.enable = true;
     # nixos-hardware's common/pc/laptop enables TLP whenever power-profiles-daemon
     # is off, and TLP's stock defaults kill turbo on battery and runtime-park the
