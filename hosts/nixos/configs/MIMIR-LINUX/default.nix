@@ -196,6 +196,35 @@
     flashrom
     coreboot-utils # cbfstool, ifdtool, nvramtool, intelmetool, cbmem, etc.
     me_cleaner
+    # FHS shell for building coreboot (and its edk2 payload) for the X220T:
+    # run `coreboot-env`, then `make menuconfig && make` in a coreboot tree.
+    # The crossgcc toolchain comes prebuilt from nixpkgs, with Ada for
+    # libgfxinit; dev outputs give the host utilities their headers.
+    (buildFHSEnv {
+      name = "coreboot-env";
+      targetPkgs = p:
+        with p; [
+          coreboot-toolchain.i386
+          gcc
+          gnumake
+          bison
+          flex
+          m4
+          git
+          curl
+          pkg-config
+          ncurses
+          zlib
+          openssl
+          python3
+          # edk2 payload
+          nasm
+          acpica-tools
+          libuuid
+        ];
+      extraOutputsToInstall = ["dev"];
+      runScript = "bash";
+    })
   ];
 
   hardware = {
