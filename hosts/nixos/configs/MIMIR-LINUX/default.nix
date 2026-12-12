@@ -163,11 +163,11 @@
                  //UEFI Shell
                  protocol: efi
                  comment: Access the UEFI shell for troubleshooting and development
-                 image_path: boot():/limine/efi/shell/shell.efi
+                 path: boot():/efi/shell/shell.efi
                  //Memtest86
                  protocol: efi
                  comment: Diagnose system memory issues and stress-test RAM modules
-                 image_path: boot():/limine/efi/memtest86/memtest86.efi
+                 path: boot():/efi/memtest86/memtest86.efi
         '';
       };
       efi = {
