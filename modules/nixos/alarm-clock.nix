@@ -65,7 +65,7 @@ in
 
       onCalendar = mkOption {
         type = types.str;
-        default = "*-*-* 08:15:00";
+        default = "*-*-* 08:30:00";
         description = "systemd.time(7) calendar spec for when the alarm fires.";
       };
 

@@ -39,7 +39,6 @@
     enable = true;
     # Wakes on schedule, but stays silent: no alarm should go off here.
     wakeOnly = true;
-    onCalendar = "*-*-* 07:30:00";
     bedtime = {
       enable = true;
       onCalendar = "*-*-* 01:30:00";

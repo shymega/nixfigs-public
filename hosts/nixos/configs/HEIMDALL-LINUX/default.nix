@@ -54,7 +54,6 @@
 
   nixfigs.alarm-clock = {
     enable = true;
-    onCalendar = "*-*-* 07:30:00";
     wakeOnly = true;
     forceSpeakers = false;
     blockBluetooth = false;
