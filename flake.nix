@@ -78,6 +78,7 @@
   inputs = {
     nixpkgs.follows = "nixfigs-pkgs/nixpkgs";
     nixpkgs-unstable.follows = "nixfigs-pkgs/nixpkgs-unstable";
+    nixpkgs-master.follows = "nixfigs-pkgs/nixpkgs-master";
     nixpkgs-shymega.follows = "nixfigs-pkgs/nixpkgs-shymega";
     nixfigs-secrets = {
       url = "github:shymega/nixfigs-secrets";
@@ -265,6 +266,7 @@
       url = "github:shymega/shypkgs-public";
       inputs.nixfigs-helpers.follows = "nixfigs-helpers";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-master.follows = "nixpkgs-master";
     };
     onepassword-shell-plugins = {
       url = "github:1Password/shell-plugins";
