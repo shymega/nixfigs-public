@@ -68,9 +68,6 @@
         "wasm64-wasip1"
       ];
     };
-    # Keep the internal mini-PCIe Atheros AR9285 Wi-Fi card switched off.
-    # ath9k only drives PCI(e) Atheros cards; USB dongles use ath9k_htc.
-    blacklistedKernelModules = ["ath9k"];
     # Deep LPS on the rtw88 USB dongle loses firmware TX reports.
     extraModprobeConfig = ''
       options rtw88_core disable_lps_deep=y
