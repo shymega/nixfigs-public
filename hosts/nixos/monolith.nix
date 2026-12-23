@@ -144,6 +144,8 @@
     firewall = {
       enable = true;
       interfaces."podman+".allowedUDPPorts = [53];
+      allowedUDPPorts = [3551];
+      allowedTCPPorts = [3551];
       checkReversePath = false;
     };
   };

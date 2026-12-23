@@ -230,7 +230,8 @@
       enable = true;
       configText = ''
         UPSTYPE usb
-        NISIP 127.0.0.1
+        NISIP 0.0.0.0
+        NISPORT 3551
         BATTERYLEVEL 50
         MINUTES 5
       '';
