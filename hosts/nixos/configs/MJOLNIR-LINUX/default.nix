@@ -241,11 +241,14 @@
     zfs = {
       trim = {
         enable = true;
-        interval = "Sun *-*-* 03:00:00";
+        # Just after the morning wake, without the default 6h of jitter.
+        interval = "Sun *-*-* 08:45:00";
+        randomizedDelaySec = "0";
       };
       autoScrub = {
         enable = true;
-        interval = "Sun *-*-* 02:00:00";
+        interval = "Sun *-*-* 09:00:00";
+        randomizedDelaySec = "0";
       };
       autoSnapshot.enable = true;
     };
