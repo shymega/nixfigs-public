@@ -50,7 +50,7 @@
         import inputs.nixfigs-helpers.helpers.devShells {inherit pkgs self system;}
     );
     # `nix run .#<host>-disko -- <mode>` for every host with a disko.nix,
-    # e.g. `nix run .#MIMIR-LINUX-disko -- disko`.
+    # e.g. `nix run .#MIMIR-LINUX-disko -- format,mount`.
     apps = forEachSystem (
       system: let
         pkgs = genPkgs system;
@@ -63,7 +63,7 @@
             value = {
               type = "app";
               program = toString (pkgs.writeShellScript "${host}-disko" ''
-                exec ${inputs.disko.packages.${system}.disko}/bin/disko --mode "$1" ${hostsDir + "/${host}/disko.nix"}
+                exec ${inputs.disko.packages.${system}.disko}/bin/disko --mode "$1" ${self}/hosts/nixos/configs/${host}/disko.nix
               '');
             };
           })
