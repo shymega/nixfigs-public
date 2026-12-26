@@ -314,7 +314,8 @@
   services = {
     ollama = {
       enable = true;
-      package = pkgs.unstable.ollama-vulkan;
+      # ollama-vulkan fetches shaderc at build time, so it fails in the sandbox.
+      package = pkgs.unstable.ollama-rocm;
       # 11434 belongs to the ollama-fallback nginx wrapper.
       port = 11433;
       user = "ollamad-ai";
