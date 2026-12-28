@@ -132,7 +132,6 @@
         "video=eDP-1:3000x2000"
       ];
     extraModprobeConfig = ''
-      options kvm_intel nested=1
       options kvm ignore_msrs=1 report_ignored_msrs=0
     '';
     kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
