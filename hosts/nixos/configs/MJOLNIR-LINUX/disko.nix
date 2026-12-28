@@ -12,7 +12,7 @@ in {
   disko.devices = {
     disk = {
       # 2TB NVMe.
-      os_nvme = layout.blankDisk "/dev/disk/by-id/nvme-CT2000P310SSD8_2548549B6062" {
+      os_nvme = layout.blankDisk "/dev/disk/by-id/nvme-KINGSTON_OM8TAP42048K1-A00_50026B73842AC54D" {
         esp = layout.esp "4G" "ESP";
         boot = {
           size = "4G";
