@@ -8,6 +8,8 @@
   config,
   ...
 }: {
+  # Minisforum MS-S1 MAX: AMD Ryzen AI Max+ 395 "Strix Halo", Radeon 8060S
+  # iGPU (gfx1151).
   imports = with inputs; [
     ./hardware-configuration.nix
     ../../../../modules/nixos/alarm-clock.nix
@@ -121,20 +123,13 @@
     kernelParams = let
       # Let the ARC flex between the floor and the cap; pinning min to max prevents
       # it shrinking when ROCm/NPU workloads and VMs need the memory.
-      # 64 GiB RAM; cap ARC at 48 GiB with a 4 GiB floor.
-      zfs_arc_max = 48 * 1024 * 1024 * 1024;
+      # 128 GiB RAM - 48 GiB iGPU VRAM = 80 GiB usable; cap ARC at half.
+      zfs_arc_max = 40 * 1024 * 1024 * 1024;
       zfs_arc_min = 4 * 1024 * 1024 * 1024;
     in [
       "nohibernate"
       "zfs.zfs_arc_max=${toString zfs_arc_max}"
       "zfs.zfs_arc_min=${toString zfs_arc_min}"
-      "i915.enable_guc=3"
-      # Keeps nvidia-drm attached to a framebuffer console across
-      # suspend/resume. Without it, the PRIME-sync NVIDIA/Intel hybrid setup
-      # only re-signals the hotplug/connector-status event for one output
-      # (DP-2) on resume; the other stays dark until a VT switch forces a
-      # full connector re-probe.
-      "nvidia_drm.fbdev=1"
     ];
     kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
@@ -200,27 +195,9 @@
       enable = true;
       enable32Bit = true;
       extraPackages = with pkgs; [
-        intel-media-driver
-        vpl-gpu-rt
-        intel-compute-runtime
+        rocmPackages.clr
+        rocmPackages.clr.icd
       ];
-    };
-    nvidia = {
-      powerManagement.enable = true;
-      powerManagement.finegrained = false;
-      open = true;
-      dynamicBoost.enable = false;
-      nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.latest;
-      prime = {
-        sync.enable = true;
-        offload = {
-          enable = false;
-          enableOffloadCmd = false;
-        };
-        intelBusId = lib.mkForce "PCI:0@0:2:0";
-        nvidiaBusId = lib.mkForce "PCI:0@0:0:0";
-      };
     };
     i2c.enable = false;
   };
@@ -254,14 +231,13 @@
     };
     xserver = {
       videoDrivers = [
-        "modesetting"
-        "nvidia"
+        "amdgpu"
         "displaylink"
       ];
     };
     ollama = {
       enable = true;
-      package = pkgs.unstable.ollama-cuda;
+      package = pkgs.unstable.ollama-rocm;
       host = "100.105.111.121";
       port = 11434;
       modelsDir = "/data/AI/LLMs/Ollama/models";
@@ -297,7 +273,6 @@
     };
     input-remapper.enable = false;
     power-profiles-daemon.enable = lib.mkForce true;
-    thermald.enable = true;
     udev.extraRules = ''
       # Sonix/Microdia UVC webcam (0c45:6366): USB autosuspend resuming it
       # mid-call fails with EPROTO (-71), which the kernel escalates into a
@@ -349,5 +324,5 @@
     dedicatedServer.openFirewall = true;
   };
 
-  hardware.cpu.intel.updateMicrocode = true;
+  hardware.cpu.amd.updateMicrocode = true;
 }

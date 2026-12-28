@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-# Declarative reference for MJOLNIR-LINUX's disk layout (desktop). Not wired
+# Declarative reference for MJOLNIR-LINUX's disk layout (MS-S1 MAX). Not wired
 # into `imports`; run manually on blank disks before install with:
 #   nix run .#MJOLNIR-LINUX-disko -- format,mount
 # It refuses to touch any disk that already has partitions or data. Then install

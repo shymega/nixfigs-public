@@ -97,9 +97,8 @@ in {
       "personal"
     ];
     hardwareModules = [
-      inputs.hardware.nixosModules.common-cpu-intel
-      inputs.hardware.nixosModules.common-gpu-intel
-      inputs.hardware.nixosModules.common-gpu-nvidia
+      inputs.hardware.nixosModules.common-cpu-amd-pstate
+      inputs.hardware.nixosModules.common-gpu-amd
       inputs.hardware.nixosModules.common-pc-ssd
       inputs.hardware.nixosModules.common-pc
     ];
