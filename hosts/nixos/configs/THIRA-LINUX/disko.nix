@@ -3,219 +3,47 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Declarative reference for THIRA-LINUX's disk layout (TP Art X210Ai,
-# Core Ultra 9 285H). Not wired into `imports`; run manually before install
-# with:
-#   nix run github:nix-community/disko -- --mode disko ./disko.nix
+# Core Ultra 9 285H). Not wired into
+# `imports`; run manually on blank disks before install with:
+#   nix run .#THIRA-LINUX-disko -- format,mount
+# It refuses to touch any disk that already has partitions or data.
 #
 # Replace the `REPLACE_ME_*` by-id paths below with the real
 # `/dev/disk/by-id/...` identifiers (`ls -l /dev/disk/by-id/`) before running.
 #
-# The X210Ai's M.2 2242 slot is left empty -- only the 2.5" SATA bay and the
-# M.2 2280 NVMe slot are used below.
-{
+# The M.2 2280 NVMe slot holds the OS. `zdata` is striped across the M.2 2242
+# slot and the 2.5" SATA bay, so losing either of those loses the whole pool.
+#
+# `default.nix` only unlocks DATA; add DATA_2242 when this layout is applied.
+let
+  layout = import ../../disko;
+in {
   disko.devices = {
     disk = {
-      # 2TB 2.5" SATA SSD -- OS pool `ztank`.
-      os_sata = {
-        type = "disk";
-        device = "/dev/disk/by-id/REPLACE_ME_SATA_SSD_2TB";
-        content = {
-          type = "gpt";
-          partitions = {
-            esp = {
-              size = "2G";
-              type = "EF00";
-              label = "ESP";
-              content = {
-                type = "filesystem";
-                format = "vfat";
-                mountpoint = "/boot/efi";
-                mountOptions = [
-                  "fmask=0022"
-                  "dmask=0022"
-                ];
-              };
-            };
-
-            # LUKS container for ZFS (NixOS root/nix/gnu/persist/var)
-            luks = {
-              size = "100%";
-              type = "8309";
-              label = "OS_CRYPTO";
-              content = {
-                type = "luks";
-                name = "OS_CRYPTO";
-                settings.allowDiscards = true;
-                content = {
-                  type = "zfs";
-                  pool = "ztank";
-                };
-              };
-            };
-          };
-        };
+      # M.2 2280 NVMe.
+      os_nvme = layout.blankDisk "/dev/disk/by-id/REPLACE_ME_NVME_2280" {
+        esp = layout.esp "2G" "ESP";
+        luks = layout.luksPool "100%" "OS_CRYPTO" "ztank";
       };
 
-      # 4TB NVMe (2280) -- data pool `zdata`, single disk.
-      data_nvme = {
-        type = "disk";
-        device = "/dev/disk/by-id/REPLACE_ME_NVME_2280_4TB";
-        content = {
-          type = "gpt";
-          partitions = {
-            luks = {
-              size = "100%";
-              type = "8309";
-              label = "DATA";
-              content = {
-                type = "luks";
-                name = "DATA";
-                settings.allowDiscards = true;
-                content = {
-                  type = "zfs";
-                  pool = "zdata";
-                };
-              };
-            };
-          };
-        };
+      # 1TB M.2 2242.
+      data_2242 = layout.blankDisk "/dev/disk/by-id/REPLACE_ME_2242_1TB" {
+        luks = layout.luksPool "100%" "DATA_2242" "zdata";
       };
+
+      # 2TB 2.5" SATA SSD.
+      data_sata = layout.dataDisk "/dev/disk/by-id/REPLACE_ME_SATA_SSD_2TB";
     };
 
     zpool = {
-      # Single-disk OS pool.
-      ztank = {
-        type = "zpool";
-        rootFsOptions = {
-          acltype = "posixacl";
-          canmount = "off";
-          compression = "lz4";
-          dnodesize = "auto";
-          normalization = "formD";
-          relatime = "on";
-          xattr = "sa";
-        };
-        datasets = {
-          "crypt" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/nixos" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/nixos/local" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/nixos/local/root" = {
-            type = "zfs_fs";
-            mountpoint = "/";
-            options.canmount = "on";
-          };
-          "crypt/nixos/local/nix-store" = {
-            type = "zfs_fs";
-            mountpoint = "/nix";
-            options.canmount = "on";
-          };
-          "crypt/nixos/local/guix-store" = {
-            type = "zfs_fs";
-            mountpoint = "/gnu";
-            options.canmount = "on";
-          };
-          "crypt/nixos/safe" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/nixos/safe/persist" = {
-            type = "zfs_fs";
-            mountpoint = "/persist";
-            options.canmount = "on";
-          };
-          "crypt/nixos/safe/var-store" = {
-            type = "zfs_fs";
-            mountpoint = "/var";
-            options.canmount = "on";
-          };
-          "crypt/shared" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/shared/nixos-config" = {
-            type = "zfs_fs";
-            mountpoint = "/etc/nixos";
-            options.canmount = "on";
-          };
-        };
+      ztank = layout.ztank "crypt/nixos" {
+        "crypt/shared" = layout.parent;
+        "crypt/shared/nixos-config" = layout.dataset "/etc/nixos";
       };
-
-      # Single-disk data pool (the 4TB NVMe).
-      zdata = {
-        type = "zpool";
-        rootFsOptions = {
-          acltype = "posixacl";
-          canmount = "off";
-          compression = "lz4";
-          dnodesize = "auto";
-          normalization = "formD";
-          relatime = "on";
-          xattr = "sa";
-        };
-        datasets = {
-          "crypt" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/shared" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/shared/virtual" = {
-            type = "zfs_fs";
-            mountpoint = "/data/VMs";
-            options.canmount = "on";
-          };
-          "crypt/shared/ai" = {
-            type = "zfs_fs";
-            mountpoint = "/data/AI";
-            options.canmount = "on";
-          };
-          "crypt/shared/dev" = {
-            type = "zfs_fs";
-            mountpoint = "/data/Development";
-            options.canmount = "on";
-          };
-          "crypt/shared/games" = {
-            type = "zfs_fs";
-            mountpoint = "/data/Games";
-            options.canmount = "on";
-          };
-          "crypt/shared/homes" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/shared/homes/nixos" = {
-            type = "zfs_fs";
-            mountpoint = "/home";
-            options.canmount = "on";
-          };
-          "crypt/shared/homes/atuin" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/shared/homes/atuin/nixos" = {
-            type = "zfs_fs";
-            options.canmount = "off";
-          };
-          "crypt/shared/homes/atuin/nixos/linux" = {
-            type = "zfs_volume";
-            size = "4G";
-            content = {
-              type = "filesystem";
-              format = "ext4";
-            };
-          };
-        };
+      zdata = layout.zdata {
+        "crypt/shared/homes/atuin" = layout.parent;
+        "crypt/shared/homes/atuin/nixos" = layout.parent;
+        "crypt/shared/homes/atuin/nixos/linux" = layout.atuinVolume;
       };
     };
   };
