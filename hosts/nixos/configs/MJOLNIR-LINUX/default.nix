@@ -42,7 +42,9 @@
     # Wakes on schedule, but stays silent: no alarm should go off here.
     wakeOnly = true;
     bedtime = {
-      enable = true;
+      # Re-enable once this host can resume from s2idle; it hangs and needs a
+      # forced power-off.
+      enable = false;
       onCalendar = "*-*-* 01:30:00";
     };
   };
