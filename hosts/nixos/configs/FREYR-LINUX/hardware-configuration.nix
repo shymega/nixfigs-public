@@ -16,6 +16,9 @@
         "usbhid"
         "sdhci_pci"
         "hid_apple"
+        # USB display adapters, so they light up before LUKS unlock.
+        "usbdisp_usb"
+        "mct_t6"
       ];
       kernelModules = [
         "amdgpu"
