@@ -13,6 +13,15 @@
 
   rfkill = getExe' pkgs.util-linux "rfkill";
 
+  # Starting a timer that was stopped over its onCalendar time (as a switch
+  # does, via timers.target) elapses it at once, even with Persistent = false.
+  # Succeeds only if bedtime really was due in the last few minutes.
+  bedtimeIsDue = pkgs.writeShellScript "bedtime-is-due" ''
+    ${getExe' pkgs.systemd "systemd-analyze"} calendar --base-time="5 min ago" \
+      ${lib.escapeShellArg cfg.bedtime.onCalendar} \
+      | ${getExe' pkgs.gnugrep "grep"} -q 'From now: .* ago$'
+  '';
+
   # Matched by description, not by node/device name: the alsa_card bus path
   # (pci-0000_XX_00.N) shifts across docks/boots, but this friendly name is
   # stable on both hosts that use this option.
@@ -222,6 +231,7 @@ in
           unitConfig.RefuseManualStart = true;
           serviceConfig = {
             Type = "oneshot";
+            ExecCondition = bedtimeIsDue;
             # No --ignore-inhibitors: a held sleep lock (a long build, a manual
             # inhibit-suspension@N) skips bedtime for that night rather than
             # suspending out from under it.
