@@ -252,15 +252,9 @@
       syncModels = true;
       loadModels = [
         "gemma4:e4b"
-        "gpt-oss:20b"
         "nomic-embed-text"
-        "qwen2.5-coder:7b"
         "qwen3-coder:30b"
-        "qwen3:30b"
         "qwen4:35b-a3b-q4_K_M"
-        "rafw007/gemma4-e4b-claude-coder:latest"
-        "tev1:0.8b"
-        "tev1:4b"
       ];
     };
     ollama-fallback = {
