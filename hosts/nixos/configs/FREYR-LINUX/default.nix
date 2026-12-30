@@ -281,12 +281,7 @@ in {
     };
     ollama-fallback = {
       enable = true;
-      remotes = [
-        "mjolnir-linux.laperm-anoles.ts.net:11434"
-        "rvmhyp-02.laperm-anoles.ts.net:11434"
-      ];
-      # Re-enable once rvmhyp-02 is up.
-      # httpsProxy = "http://rvmhyp-02.laperm-anoles.ts.net:8888";
+      remotes = ["mjolnir-linux.laperm-anoles.ts.net:11434"];
     };
     power-profiles-daemon.enable = true;
     # nixos-hardware's common/pc/laptop enables TLP whenever power-profiles-daemon

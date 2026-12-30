@@ -257,12 +257,7 @@
         "qwen4:35b-a3b-q4_K_M"
       ];
     };
-    ollama-fallback = {
-      enable = true;
-      remotes = ["rvmhyp-02.laperm-anoles.ts.net:11434"];
-      # Re-enable once rvmhyp-02 is up.
-      # httpsProxy = "http://rvmhyp-02.laperm-anoles.ts.net:8888";
-    };
+    ollama-fallback.enable = true;
     fstrim.enable = false;
     smartd = {
       enable = true;

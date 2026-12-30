@@ -27,7 +27,7 @@ in {
     httpsProxy = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
-      example = "http://rvmhyp-02.laperm-anoles.ts.net:8888";
+      example = "http://proxy.example.com:8888";
       description = "HTTPS proxy for the Ollama daemon's model pulls only.";
     };
   };
